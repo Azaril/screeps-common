@@ -81,6 +81,16 @@ impl Location {
         xy_to_index(self.x() as usize, self.y() as usize)
     }
 
+    /// Return an iterator over all valid 8-directional neighbors of this
+    /// location. Out-of-bounds neighbors (at room edges) are silently
+    /// excluded, so the caller never needs manual bounds checks.
+    #[inline]
+    pub fn neighbors(self) -> impl Iterator<Item = Location> {
+        NEIGHBORS_8
+            .iter()
+            .filter_map(move |&(dx, dy)| self.checked_add(dx, dy))
+    }
+
     pub fn distance_to(self, other: Self) -> u8 {
         let dx = (self.x() as i8) - (other.x() as i8);
         let dy = (self.y() as i8) - (other.y() as i8);
