@@ -1,0 +1,15 @@
+[package]
+name = "screeps-common"
+version = "0.1.0"
+authors = ["William Archbell <william@archbell.com>"]
+edition = "2021"
+
+[features]
+default = []
+## Enable conversions to/from screeps-game-api types (RoomXY, RoomCoordinate).
+## Without this feature the crate compiles on native targets without wasm-bindgen.
+screeps = ["screeps-game-api"]
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+screeps-game-api = { version = "0.23", optional = true }
